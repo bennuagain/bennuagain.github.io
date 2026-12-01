@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="A quiet place for thoughts, memories and little things.">
+  <title>사랑과 혁명 — bennuagain</title>
+  <style>
+    :root {
+      --bg: #101014;
+      --panel: #17161d;
+      --panel-2: #201d29;
+      --line: rgba(211, 190, 242, .14);
+      --text: #eeeaf4;
+      --muted: #a49bab;
+      --soft: #756d80;
+      --purple: #a98ade;
+      --purple-bright: #c5a5f2;
+      --serif: Georgia, "Times New Roman", serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 76% 4%, rgba(105, 65, 153, .15), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1180px, calc(100% - 56px)); margin: 0 auto; }
+    .layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 72px; min-height: 100vh; }
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; padding: 48px 28px 30px 0;
+      border-right: 1px solid var(--line); display: flex; flex-direction: column;
+    }
+    .brand { font-family: Pretendard, "Noto Serif KR", Georgia, serif; font-size: 27px; letter-spacing: -.8px; color: var(--purple-bright); white-space: nowrap; }
+    .brand-dot { color: #7960a5; }
+    .tagline { margin: 9px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .02em; word-break: keep-all; }
+    .avatar {
+      margin-top: 48px; width: 100%; aspect-ratio: 1.45; border-radius: 13px;
+      display: grid; place-items: center; overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(194, 157, 244, .38), transparent 24%),
+        radial-gradient(circle at 50% 120%, rgba(108, 69, 157, .58), transparent 58%),
+        linear-gradient(145deg, #292238, #131219 72%);
+      border: 1px solid var(--line);
+    }
+    .avatar span { font-family: var(--serif); font-size: 46px; color: #d9c4f5; text-shadow: 0 0 30px rgba(190, 150, 244, .7); }
+    .side-intro { margin: 18px 0 28px; color: var(--muted); font-size: 13px; }
+    .nav-label { color: var(--soft); font-size: 10px; letter-spacing: .2em; margin: 0 0 12px; }
+    nav { display: grid; gap: 5px; }
+    nav a { padding: 9px 12px; border-radius: 7px; color: #aaa2b3; font-size: 13px; transition: .2s ease; }
+    nav a:hover, nav a.active { color: var(--purple-bright); background: rgba(169, 138, 222, .1); }
+    .side-bottom { margin-top: auto; color: var(--soft); font-size: 11px; letter-spacing: .08em; }
+    main { min-width: 0; padding: 48px 0 34px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; color: var(--soft); font-size: 11px; letter-spacing: .16em; }
+    .topline a { color: var(--purple); letter-spacing: .08em; }
+    .hero { padding: 100px 0 76px; max-width: 760px; }
+    .eyebrow { color: var(--purple); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; }
+    h1 { margin: 18px 0 14px; font-family: var(--serif); font-size: clamp(43px, 6vw, 76px); line-height: 1.08; font-weight: 400; letter-spacing: -2px; }
+    h1 em { color: var(--purple-bright); font-weight: 400; }
+    .hero p { max-width: 510px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .hero-rule { width: 54px; height: 1px; background: var(--purple); margin-top: 34px; opacity: .8; }
+    .feature {
+      position: relative; min-height: 230px; border-radius: 14px; overflow: hidden; padding: 32px;
+      display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate;
+      background:
+        radial-gradient(ellipse at 78% 25%, rgba(180, 139, 231, .33), transparent 24%),
+        radial-gradient(ellipse at 78% 110%, rgba(98, 62, 145, .65), transparent 48%),
+        linear-gradient(110deg, #211d2b, #14121a 72%);
+      border: 1px solid var(--line);
+    }
+    .feature:before, .feature:after { content: ""; position: absolute; z-index: -1; border: 1px solid rgba(211,190,242,.18); border-radius: 50%; width: 240px; height: 240px; right: 12%; top: -38%; }
+    .feature:after { width: 330px; height: 330px; right: 6%; top: -58%; border-color: rgba(211,190,242,.1); }
+    .feature small { color: #c5a5f2; letter-spacing: .2em; font-size: 10px; }
+    .feature h2 { font-family: var(--serif); font-size: 29px; font-weight: 400; margin: 7px 0 4px; }
+    .feature p { margin: 0; color: #b7adbf; font-size: 12px; }
+    section { scroll-margin-top: 30px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 62px 0 19px; }
+    .section-head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 27px; }
+    .section-head span { color: var(--soft); font-size: 10px; letter-spacing: .16em; }
+    .posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .post { padding: 20px; min-height: 145px; border: 1px solid var(--line); border-radius: 10px; background: rgba(23,22,29,.7); transition: .2s ease; }
+    .post:hover { transform: translateY(-3px); border-color: rgba(169,138,222,.45); background: #1c1924; }
+    .post .category { color: var(--purple); font-size: 10px; letter-spacing: .16em; }
+    .post h3 { font-size: 16px; font-weight: 500; margin: 11px 0 5px; }
+    .post p { color: var(--muted); font-size: 12px; margin: 0; }
+    .about { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; }
+    .about strong { color: var(--purple-bright); font-weight: 500; }
+    footer { padding: 34px 0 10px; color: var(--soft); font-size: 10px; letter-spacing: .15em; display: flex; justify-content: space-between; }
+    .mobile-head { display: none; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 600px); }
+      .layout { display: block; }
+      .sidebar { display: none; }
+      .mobile-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); }
+      .mobile-head .brand { font-size: 23px; }
+      .mobile-head a:last-child { color: var(--purple); font-size: 11px; letter-spacing: .12em; }
+      main { padding-top: 24px; }
+      .hero { padding: 76px 0 52px; }
+      .feature { min-height: 205px; padding: 24px; }
+      .posts { grid-template-columns: 1fr; }
+      .section-head { margin-top: 48px; }
+      footer { gap: 12px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="layout">
+      <aside class="sidebar">
+        <a class="brand" href="#home">사랑과 혁명</a>
+        <p class="tagline">나에게만 들리는 영원한 안부</p>
+        <div class="avatar" aria-label="추후 프로필 이미지로 교체할 수 있는 장식 영역"><span>b.</span></div>
+        <p class="side-intro">생각과 기억, 사소한 취향을 모아두는 나만의 작은 공간.</p>
+        <p class="nav-label">CONTENTS</p>
+        <nav>
+          <a class="active" href="#home">⌂ &nbsp; HOME</a>
+          <a href="#journal">✳ &nbsp; JOURNAL</a>
+          <a href="#archive">▤ &nbsp; ARCHIVE</a>
+          <a href="#collection">✧ &nbsp; COLLECTION</a>
+          <a href="#about">○ &nbsp; ABOUT</a>
+        </nav>
+        <div class="side-bottom">EST. 2026<br>MADE OF LITTLE THINGS</div>
+      </aside>
+
+      <div class="mobile-head">
+        <a class="brand" href="#home">사랑과 혁명</a>
+        <a href="#journal">EXPLORE ↓</a>
+      </div>
+
+      <main id="home">
+        <div class="topline"><span>PERSONAL ARCHIVE / 001</span><a href="#about">A NOTE ABOUT THIS SPACE ↗</a></div>
+        <header class="hero">
+          <div class="eyebrow">WELCOME TO MY SPACE</div>
+          <h1>A little world<br>of <em>my own.</em></h1>
+          <p>기록하고, 수집하고, 오래 간직하고 싶은 것들을 천천히 쌓아가는 곳. 여기는 bennuagain, 나만의 작은 우주입니다.</p>
+          <div class="hero-rule"></div>
+        </header>
+
+        <section class="feature" id="archive">
+          <small>THE ARCHIVE</small>
+          <h2>Somewhere between<br>memory and imagination.</h2>
+          <p>좋아하는 것들이 머무는 자리.</p>
+        </section>
+
+        <section id="journal">
+          <div class="section-head"><h2>Recent stories</h2><span>THE JOURNAL · 01—04</span></div>
+          <div class="posts">
+            <a class="post" href="#about"><span class="category">JOURNAL / 001</span><h3>어느 평범한 날의 생각</h3><p>하루의 작은 장면들을 기록하는 곳.</p></a>
+            <a class="post" href="#about"><span class="category">NOTES / 002</span><h3>요즘 좋아하는 것들</h3><p>마음에 오래 머무는 취향과 발견.</p></a>
+            <a class="post" href="#about"><span class="category">ARCHIVE / 003</span><h3>나만의 작은 수집</h3><p>언젠가 다시 꺼내 보고 싶은 조각들.</p></a>
+            <a class="post" href="#about"><span class="category">THOUGHTS / 004</span><h3>다시 시작한다는 것</h3><p>새로운 페이지를 열며 남기는 메모.</p></a>
+          </div>
+        </section>
+
+        <section id="collection">
+          <div class="section-head"><h2>Little collection</h2><span>FRAGMENTS I KEEP</span></div>
+          <div class="about">책, 이미지, 문장, 음악, 장소. <strong>좋아하는 것들을 나만의 방식으로 모아두는 서랍</strong>을 이곳에 만들어 갈 예정입니다.</div>
+        </section>
+
+        <section id="about">
+          <div class="section-head"><h2>About this space</h2><span>HELLO, AGAIN</span></div>
+          <div class="about">bennuagain은 생각과 취향, 기억을 기록하는 개인 아카이브입니다.<br>천천히 채워질 이 공간에 오신 것을 환영합니다.</div>
+        </section>
+
+        <footer><span>© 2026 BENNUAGAIN</span><span>나에게만 들리는 영원한 안부</span></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
